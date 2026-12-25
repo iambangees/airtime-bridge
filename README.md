@@ -6,15 +6,15 @@ See **SCOPE.md** for the full product scope and cost model.
 
 ## Status
 
-Phases 1–2 code is built and locally verified (build + lint + types clean; 31 unit tests over the core logic; watertight order state machine with guarded, idempotent transitions). It runs end-to-end as soon as sandbox keys exist — see Phase 0.
+Phases 1–2 code is built and locally verified (build + lint + types clean; 31 unit tests over the core logic; watertight order state machine with guarded, idempotent transitions). It runs end-to-end once sandbox provider keys are configured — see Prerequisites.
 
-## Phase 0 — accounts (owner's steps)
+## Prerequisites — provider accounts
 
 1. **Monnify** — sign up at monnify.com (business name + BVN + ID). In the dashboard: *Developers → API Keys & Contract* → copy the **sandbox** API key, secret key and contract code. Set the webhook URL (after deploy) to `https://<your-domain>/api/webhooks/monnify`.
 2. **VTpass** — sign up at vtpass.com, then generate API keys in the dashboard (public + secret). Sandbox base URL: `https://sandbox.vtpass.com/api`. Sandbox test numbers: `08011111111` = successful vend, `201000000000` = pending, `500000000000` = unexpected response.
 3. **Supabase** — create a project, run `supabase/schema.sql` in the SQL Editor ("Run and enable RLS"), copy the project URL + **service role** key (server-only secret — never put it in the browser or a public repo).
 
-Put everything in `.env.local` (see `.env.example`). Nothing real is funded at this stage: the VTpass wallet float is a Phase 4 (go-live) step, not a build cost.
+Put everything in `.env.local` (see `.env.example`). Nothing real is funded at this stage: a VTpass wallet float is only needed for live vending, not for development or sandbox testing.
 
 ## Run locally
 
